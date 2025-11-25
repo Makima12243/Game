@@ -1,0 +1,29 @@
+import React from 'react';
+import { CoinData } from '../types';
+import { COIN_SIZE_PCT } from '../constants';
+
+interface CoinProps {
+  data: CoinData;
+}
+
+export const Coin: React.FC<CoinProps> = ({ data }) => {
+  if (data.collected) return null;
+
+  return (
+    <div
+      className="absolute z-15 flex items-center justify-center animate-bounce"
+      style={{
+        left: `${data.x}%`,
+        top: `${data.y}%`,
+        width: `${COIN_SIZE_PCT}%`,
+        aspectRatio: '1/1',
+        transform: 'translate(-50%, -50%)',
+      }}
+    >
+      <div className="w-full h-full rounded-full bg-orange-400 border-2 border-orange-200 shadow-lg flex items-center justify-center relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-tr from-orange-600 to-yellow-300 opacity-80"></div>
+        <div className="relative text-yellow-100 text-xs font-bold select-none">★</div>
+      </div>
+    </div>
+  );
+};
